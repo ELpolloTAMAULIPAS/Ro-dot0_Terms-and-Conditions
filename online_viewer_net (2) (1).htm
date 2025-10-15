@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ro:Dot0 - La Evolución de la Ciberseguridad para PYMES</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Tech Trust Palette -->
+    <!-- Application Structure Plan: The SPA is designed as a narrative journey to persuade potential SME clients. It moves from a high-level value proposition (Hero) to detailing the problem (The Challenge), then allows direct comparison via an interactive core (Traditional vs. Ro:Dot0). This section is the centerpiece, designed to make the abstract benefits tangible. It's followed by a visual demonstration of the AI's proactive power (AI in Action) and concludes with the ultimate business benefits (The Outcome). This story-driven structure was chosen over a simple dashboard because the source material is a persuasive concept, not a data report. The goal is to guide the user from understanding their need to seeing Ro:Dot0 as the only logical solution. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: "Tu Prioridad es Crecer. La nuestra, asegurarlo." -> Goal: Engage -> Presentation: Hero section with large, impactful typography -> Justification: Immediately establishes the core value proposition.
+        - Report Info: Contrast between reactive (waiting for a call) and proactive (preventing) cybersecurity -> Goal: Compare -> Viz/Presentation: Interactive two-column layout with buttons to switch topics and an updating donut chart. -> Interaction: User clicks on "Amenazas", "Tecnología", or "Equipo" to see side-by-side text comparisons and a visual shift in the "Enfoque" (Focus) donut chart. -> Justification: This is the most effective way to make the core differentiator understandable and memorable. It transforms a passive claim into an active discovery for the user. -> Library: Chart.js.
+        - Report Info: "Impulsado por Inteligencia Artificial." -> Goal: Demonstrate -> Viz/Presentation: A dynamic bar chart showing "Amenazas Bloqueadas" vs. "Incidentes Críticos". -> Interaction: A slider simulates increasing threat levels, causing the chart bars to update and visually prove the effectiveness of proactive blocking. -> Justification: This gives a tangible, albeit conceptual, representation of how the AI shield works over time, reinforcing the "prevention" claim. -> Library: Chart.js.
+        - Report Info: "Confianza Absoluta" as a competitive advantage -> Goal: Inform -> Presentation: A clean, icon-driven section detailing the business outcomes (Focus, Reputation, Advantage). -> Justification: Connects the service features to the final, tangible business benefits for the SME owner. -> Method: HTML/Tailwind/Unicode Icons.
+        - CONFIRMATION: All visuals are built to support this narrative structure. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+            color: #1a202c;
+        }
+        .bg-gradient-dark {
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+        }
+        .accent-glow {
+            box-shadow: 0 0 15px rgba(52, 144, 220, 0.5), 0 0 5px rgba(52, 144, 220, 0.7);
+        }
+        .tab-button {
+            transition: all 0.3s ease;
+        }
+        .tab-button.active {
+            background-color: #3490dc;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(52, 144, 220, 0.3);
+        }
+        .tab-content {
+            transition: opacity 0.5s ease-in-out;
+        }
+        .chart-container {
+            position: relative; 
+            width: 100%; 
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 250px;
+            max-height: 300px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 300px;
+                max-height: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <main class="w-full">
+        <!-- Hero Section -->
+        <section class="bg-gradient-dark text-white text-center py-20 md:py-32 px-4">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-4">Tu Prioridad es Crecer.</h1>
+                <p class="text-4xl md:text-6xl font-light text-blue-300">La nuestra, asegurarlo.</p>
+                <p class="mt-8 text-lg md:text-xl max-w-2xl mx-auto text-gray-300">
+                    Ro:Dot0 es el partner de ciberseguridad diseñado exclusivamente para PYMES. Un escudo inteligente y proactivo para tus datos, tu reputación y tu futuro.
+                </p>
+            </div>
+        </section>
+
+        <!-- Interactive Comparison Section -->
+        <section class="py-16 md:py-24 bg-white">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">La Ciberseguridad ha Evolucionado</h2>
+                    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">Mientras la competencia reacciona, nosotros nos anticipamos. Compara el enfoque tradicional con la inteligencia predictiva de Ro:Dot0.</p>
+                </div>
+
+                <div class="flex flex-col md:flex-row md:space-x-8">
+                    <!-- Tabs -->
+                    <div class="w-full md:w-1/4 flex md:flex-col justify-center mb-8 md:mb-0">
+                        <button id="tab-amenazas" class="tab-button active w-full text-left font-semibold py-3 px-4 rounded-lg mb-2 border border-gray-200">
+                            🛡️ Respuesta a Amenazas
+                        </button>
+                        <button id="tab-tecnologia" class="tab-button w-full text-left font-semibold py-3 px-4 rounded-lg mb-2 border border-gray-200">
+                            ⚙️ Tecnología
+                        </button>
+                        <button id="tab-equipo" class="tab-button w-full text-left font-semibold py-3 px-4 rounded-lg border border-gray-200">
+                            👥 Enfoque Humano
+                        </button>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="w-full md:w-3/4">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                            <!-- Traditional Column -->
+                            <div id="col-tradicional" class="p-6 border border-gray-200 rounded-lg bg-gray-50">
+                                <h3 class="text-xl font-bold mb-4 text-gray-500">El Enfoque Tradicional</h3>
+                                <div id="content-tradicional" class="tab-content text-gray-600 space-y-2">
+                                </div>
+                            </div>
+                            <!-- Ro:Dot0 Column -->
+                            <div id="col-rodoto" class="p-6 border-2 border-blue-400 rounded-lg bg-white shadow-lg">
+                                <h3 class="text-xl font-bold mb-4 text-blue-600">La Evolución: Ro:Dot0</h3>
+                                <div id="content-rodoto" class="tab-content text-gray-800 space-y-2">
+                                </div>
+                            </div>
+                        </div>
+                         <div class="mt-8 text-center">
+                            <h4 class="text-2xl font-bold text-gray-800 mb-4">Distribución del Enfoque</h4>
+                            <div class="chart-container">
+                                <canvas id="enfoqueChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI in Action Section -->
+        <section class="py-16 md:py-24 bg-gray-100">
+            <div class="max-w-5xl mx-auto px-4 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Inteligencia Artificial en Acción</h2>
+                <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">Nuestra tecnología no espera a que ocurra un ataque, lo previene. Observa cómo el escudo proactivo de Ro:Dot0 gestiona un volumen creciente de amenazas a lo largo del tiempo.</p>
+                <div class="mt-12">
+                     <div class="w-full max-w-3xl mx-auto">
+                        <canvas id="aiActionChart"></canvas>
+                    </div>
+                    <div class="mt-8 max-w-xl mx-auto">
+                        <label for="threat-slider" class="block mb-2 font-medium text-gray-700">Simular Nivel de Amenaza (Arrastra para ver la respuesta)</label>
+                        <input id="threat-slider" type="range" min="1" max="10" value="1" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Outcome Section -->
+        <section class="py-16 md:py-24 bg-white">
+            <div class="max-w-5xl mx-auto px-4 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Tu Mayor Ventaja Competitiva: La Confianza</h2>
+                <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">Con Ro:Dot0, la ciberseguridad deja de ser un gasto para convertirse en el pilar que te permite operar, innovar y crecer sin miedo en el mundo digital.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 text-left">
+                    <div class="p-6 bg-gray-50 rounded-lg">
+                        <span class="text-4xl">🚀</span>
+                        <h3 class="text-xl font-bold mt-4 mb-2">Enfoque en tu Negocio</h3>
+                        <p class="text-gray-600">Deja de gestionar firewalls o normativas complejas. Dedica tu tiempo y energía a lo que realmente importa: hacer crecer tu empresa.</p>
+                    </div>
+                    <div class="p-6 bg-gray-50 rounded-lg">
+                        <span class="text-4xl">✨</span>
+                        <h3 class="text-xl font-bold mt-4 mb-2">Reputación Intacta</h3>
+                        <p class="text-gray-600">Protegemos tu activo más valioso: la confianza de tus clientes. Un ataque prevenidos es una crisis de reputación evitada.</p>
+                    </div>
+                    <div class="p-6 bg-gray-50 rounded-lg">
+                        <span class="text-4xl">📈</span>
+                        <h3 class="text-xl font-bold mt-4 mb-2">Crecimiento Seguro</h3>
+                        <p class="text-gray-600">Opera con la tranquilidad de saber que cuentas con un escudo blindado. La confianza absoluta es la base para una expansión sostenible.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="bg-gradient-dark py-20 px-4">
+            <div class="max-w-3xl mx-auto text-center text-white">
+                <h2 class="text-3xl md:text-4xl font-bold">Descubre la Ciberseguridad que Piensa.</h2>
+                <p class="mt-4 text-lg text-gray-300">Es hora de evolucionar. Hablemos de cómo Ro:Dot0 puede blindar el futuro de tu PYME.</p>
+                <a href="https://www.google.com/search?q=www.rodot0.com" target="_blank" rel="noopener noreferrer" class="mt-8 inline-block bg-blue-500 text-white font-bold py-4 px-8 rounded-lg text-lg hover:bg-blue-600 transition duration-300 accent-glow">
+                    Solicitar una Demostración
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-6 bg-gray-800 text-gray-400 text-sm">
+        <p>&copy; 2025 Ro:Dot0. Ciberseguridad Inteligente para PYMES.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const contentData = {
+                amenazas: {
+                    tradicional: `
+                        <p><strong>Reactiva:</strong> Espera a que se produzca una alerta o un incidente para actuar.</p>
+                        <p><strong>Lenta:</strong> El análisis y la corrección pueden tardar horas o días, permitiendo que el daño se extienda.</p>
+                        <p><strong>Generalista:</strong> Utiliza defensas estándar que los atacantes ya saben cómo evadir.</p>
+                    `,
+                    rodoto: `
+                        <p><strong>Proactiva:</strong> Identifica y neutraliza amenazas ANTES de que impacten tu sistema.</p>
+                        <p><strong>Instantánea:</strong> La IA actúa en milisegundos para bloquear actividades sospechosas.</p>
+                        <p><strong>Predictiva:</strong> Aprende constantemente para anticiparse a las nuevas tácticas de ataque.</p>
+                    `
+                },
+                tecnologia: {
+                    tradicional: `
+                        <p><strong>Estática:</strong> Basada en firmas de virus y reglas fijas que quedan obsoletas rápidamente.</p>
+                        <p><strong>Aislada:</strong> Diferentes herramientas que no se comunican entre sí, creando puntos ciegos.</p>
+                        <p><strong>Compleja:</strong> Requiere configuración y mantenimiento manual constante por expertos.</p>
+                    `,
+                    rodoto: `
+                        <p><strong>Adaptativa:</strong> Impulsada por una IA que evoluciona con cada amenaza detectada.</p>
+                        <p><strong>Integrada:</strong> Una plataforma unificada que ofrece visibilidad total y defensa coordinada.</p>
+                        <p><strong>Autónoma:</strong> El sistema se gestiona y optimiza solo, liberando a tu equipo.</p>
+                    `
+                },
+                equipo: {
+                    tradicional: `
+                        <p><strong>Reactivo:</strong> Se les informa del problema cuando ya es tarde.</p>
+                        <p><strong>Obstáculo:</strong> La seguridad se ve como un conjunto de reglas que dificultan el trabajo.</p>
+                        <p><strong>Desinformado:</strong> Manuales aburridos y formaciones que se olvidan rápidamente.</p>
+                    `,
+                    rodoto: `
+                        <p><strong>Preventivo:</strong> Son la primera línea de defensa, capacitados para identificar riesgos.</p>
+                        <p><strong>Aliado:</strong> La seguridad se integra de forma transparente en sus flujos de trabajo.</p>
+                        <p><strong>Capacitado:</strong> Transformamos a tu equipo en tu defensa más fuerte con formación continua y práctica.</p>
+                    `
+                }
+            };
+            
+            const enfoqueData = {
+                amenazas: [20, 80],
+                tecnologia: [30, 70],
+                equipo: [40, 60]
+            };
+
+            const contentTradicional = document.getElementById('content-tradicional');
+            const contentRodoto = document.getElementById('content-rodoto');
+            const tabs = document.querySelectorAll('.tab-button');
+            let enfoqueChart;
+
+            function updateContent(topic) {
+                contentTradicional.style.opacity = 0;
+                contentRodoto.style.opacity = 0;
+
+                setTimeout(() => {
+                    contentTradicional.innerHTML = contentData[topic].tradicional;
+                    contentRodoto.innerHTML = contentData[topic].rodoto;
+                    contentTradicional.style.opacity = 1;
+                    contentRodoto.style.opacity = 1;
+                }, 300);
+                
+                tabs.forEach(t => t.classList.remove('active'));
+                document.getElementById(`tab-${topic}`).classList.add('active');
+                
+                updateEnfoqueChart(topic);
+            }
+            
+            function createEnfoqueChart() {
+                const ctx = document.getElementById('enfoqueChart').getContext('2d');
+                enfoqueChart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Reactivo / Tradicional', 'Proactivo / Ro:Dot0'],
+                        datasets: [{
+                            data: enfoqueData.amenazas,
+                            backgroundColor: ['#cbd5e0', '#3490dc'],
+                            borderColor: ['#e2e8f0', '#3490dc'],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '70%',
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.label || '';
+                                        if (label) {
+                                            label += ': ';
+                                        }
+                                        if (context.parsed !== null) {
+                                            label += context.parsed + '%';
+                                        }
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function updateEnfoqueChart(topic) {
+                if (enfoqueChart) {
+                    enfoqueChart.data.datasets[0].data = enfoqueData[topic];
+                    enfoqueChart.update();
+                }
+            }
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const topic = tab.id.replace('tab-', '');
+                    updateContent(topic);
+                });
+            });
+            
+            let aiActionChart;
+            const slider = document.getElementById('threat-slider');
+
+            function createAIActionChart() {
+                const ctx = document.getElementById('aiActionChart').getContext('2d');
+                aiActionChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Mes 1', 'Mes 2', 'Mes 3', 'Mes 4', 'Mes 5', 'Mes 6'],
+                        datasets: [
+                            {
+                                label: 'Amenazas Bloqueadas Proactivamente (Ro:Dot0)',
+                                data: [120, 190, 300, 500, 820, 1200],
+                                backgroundColor: '#3490dc',
+                                borderWidth: 1
+                            },
+                            {
+                                label: 'Incidentes Críticos (Sin Ro:Dot0)',
+                                data: [5, 8, 15, 25, 40, 65],
+                                backgroundColor: '#e53e3e',
+                                borderWidth: 1
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: 'Número de Eventos'
+                                }
+                            }
+                        },
+                        plugins: {
+                           legend: {
+                                position: 'bottom'
+                           }
+                        }
+                    }
+                });
+            }
+            
+            function updateAIActionChart(threatLevel) {
+                 if (!aiActionChart) return;
+                const baseBlocked = [12, 19, 30, 50, 82, 120];
+                const baseIncidents = [0.5, 0.8, 1.5, 2.5, 4.0, 6.5];
+
+                const newBlockedData = baseBlocked.map(d => Math.round(d * threatLevel * 10));
+                const newIncidentsData = baseIncidents.map(d => Math.round(d * threatLevel * 10));
+                
+                aiActionChart.data.datasets[0].data = newBlockedData;
+                aiActionChart.data.datasets[1].data = newIncidentsData;
+                aiActionChart.update();
+            }
+
+            slider.addEventListener('input', (event) => {
+                updateAIActionChart(event.target.value);
+            });
+            
+            createEnfoqueChart();
+            createAIActionChart();
+            updateContent('amenazas');
+            updateAIActionChart(1);
+        });
+    </script>
+</body>
+</html>
